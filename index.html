@@ -501,6 +501,26 @@ body[data-theme="light"] .reset:hover{
 body[data-theme="light"] .switch-caption{color:#514b82}
 body[data-theme="light"] .theme-switch{color:#37335f}
 
+
+/* Shared layout geometry: both themes use identical sizing and spacing */
+main{width:min(980px,calc(100% - 32px));}
+.card{border-radius:25px;}
+.card-top{padding:20px 27px 16px;}
+.script-body{min-height:290px;padding:clamp(30px,6vw,58px);}
+.actions{padding:23px 27px 28px;}
+.choices{gap:12px;}
+.choice{min-height:49px;padding:12px 19px;border-radius:13px;}
+.footer{margin-top:19px;}
+
+@media(max-width:700px){
+  main{width:calc(100% - 32px);}
+  .card{border-radius:20px;}
+  .card-top{padding:17px 19px 14px;}
+  .script-body{min-height:250px;padding:28px 21px;}
+  .actions{padding:18px;}
+  .choice{border-radius:12px;}
+}
+
 </style>
 </head>
 <body data-theme="dark">
