@@ -19,12 +19,276 @@ main{width:min(900px,calc(100% - 32px));margin:38px auto 56px}.intro{display:fle
 .done{text-align:center;padding:34px 22px 38px}.done-icon{width:48px;height:48px;border-radius:50%;background:var(--teal-soft);color:#138477;display:grid;place-items:center;font-size:24px;font-weight:900;margin:0 auto 14px}.done h2{margin:0;color:var(--navy);font-size:23px}.done p{margin:8px 0 22px;color:#728696;font-size:13px}.hidden{display:none!important}
  .top-actions{display:flex;align-items:center;gap:12px}.state-checker{display:flex;align-items:center;gap:7px;background:#1b3b54;border:1px solid #58758a;border-radius:10px;padding:6px 9px}.state-checker label{font-size:9px;letter-spacing:.8px;font-weight:900;color:#b8cbd6}.state-checker input{width:82px;border:0;border-radius:6px;background:#fff;color:#18344a;padding:7px 8px;font:700 11px Inter,ui-sans-serif,system-ui,sans-serif;text-transform:uppercase;outline:none}.state-checker input::placeholder{color:#8295a2;text-transform:none;font-weight:500}.state-result{font-size:10px;font-weight:800;color:#c7d7df;white-space:nowrap}.state-result.good{color:#73e0c7}.state-result.bad{color:#ffb0a9}
 @media(max-width:700px){.topbar{height:auto;min-height:68px;padding:10px 14px;gap:10px;flex-wrap:wrap}.top-actions{margin-left:auto;flex-wrap:wrap;justify-content:flex-end}.state-checker{gap:5px;padding:5px 7px}.state-checker label{display:none}.state-result{max-width:95px;white-space:normal}.mark{width:35px;height:35px}.brand-name{font-size:15px}.reset{padding:9px 10px;font-size:11px}main{margin:24px auto 32px}.intro h1{font-size:22px}.intro{align-items:start;flex-direction:column;gap:8px}.step-chip{align-self:flex-start}.card{border-radius:15px}.card-top{padding:15px 17px}.script-body{min-height:230px;padding:25px 20px}.prompt{font-size:21px}.actions{padding:17px}.choices{display:grid;grid-template-columns:1fr}.choice{width:100%;text-align:left}.footer{position:sticky;bottom:8px;background:rgba(242,246,248,.95);padding:8px 0;backdrop-filter:blur(8px)}.hint{max-width:65%}}
+
+/* Animated appearance switch + dark theme */
+:root{color-scheme:dark}
+body[data-theme="dark"]{background:#090e16;color:#dce6f0}
+body{transition:background .35s ease,color .35s ease}
+.topbar{background:#090d14;border-bottom:1px solid #202b3a;box-shadow:0 8px 32px rgba(0,0,0,.38)}
+.mark{box-shadow:0 0 24px rgba(43,183,165,.2)}
+main{margin-top:34px}
+.intro h1{color:#f1f5fa}
+.eyebrow{color:#8193a8}
+.step-chip{background:#151d29;border-color:#2b394b;color:#b8c5d4}
+.progress{background:#202b39}
+.card{background:#111925;border-color:#283547;box-shadow:0 22px 65px rgba(0,0,0,.34)}
+.card-top{border-bottom-color:#263344}
+.stage{color:#91a5b9}
+.speaker{background:#123b3b;color:#72e0d0}
+.script-body{background:linear-gradient(145deg,#131d2a,#101722)}
+.prompt{color:#eef4fb}
+.client-line{background:#192433;border-left-color:#50677e;color:#bdc9d6}
+.client-line b{color:#8499ad}
+.actions{background:#0d1520;border-top-color:#263344}
+.action-label{color:#91a5b9}
+.choice{background:#182434;border-color:#34465a;color:#e3edf7}
+.choice:hover{background:#203247;border-color:#45c8b5}
+.choice.primary{background:#d9fff7;color:#092b2c;border-color:#a4f2e4}
+.choice.primary:hover{background:#aaf4e7}
+.choice.positive{background:#12352f;border-color:#23675b;color:#8ce2ce}
+.choice.warning{background:#352b19;border-color:#6c542b;color:#f2d28e}
+.back{background:#172231;border-color:#34465a;color:#d7e3ef}
+.hint{color:#8496aa}
+.done h2{color:#edf5fb}
+.done p{color:#9aabbd}
+.done-icon{background:#123b35;color:#7ce3cf}
+.state-checker{background:#121d2a;border-color:#34465a}
+.state-checker input{background:#eaf1f7;color:#132538}
+.reset{background:#172638;border-color:#3c536c}
+.reset:hover{background:#213950}
+.theme-switch{display:flex;align-items:center;gap:9px;border:0;background:transparent;color:#dce7f2;padding:2px 0;cursor:pointer}
+.switch-track{position:relative;width:76px;height:42px;display:block;border-radius:30px;background:#05070b;border:1px solid #293244;box-shadow:inset 0 4px 12px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.025);transition:background .35s ease,border-color .35s ease;flex:none}
+.switch-knob{position:absolute;top:3px;left:3px;width:34px;height:34px;border-radius:12px;background:linear-gradient(145deg,#454957,#222735);border:1px solid #69748a;display:grid;place-items:center;box-shadow:0 5px 14px rgba(0,0,0,.55),0 0 17px rgba(126,139,255,.5),inset 0 1px 1px rgba(255,255,255,.25);transition:transform .42s cubic-bezier(.2,.85,.25,1.25),background .35s ease,box-shadow .35s ease}
+.switch-glyph{font-size:21px;line-height:1;color:#fff;text-shadow:0 0 9px #c6caff;transition:transform .35s ease}
+.switch-caption{font-size:9px;letter-spacing:1.2px;font-weight:900;color:#a9b8ca;min-width:31px;text-align:left}
+.theme-switch:hover .switch-knob{box-shadow:0 5px 14px rgba(0,0,0,.55),0 0 24px rgba(126,139,255,.8),inset 0 1px 1px rgba(255,255,255,.3)}
+.theme-switch:focus-visible{outline:2px solid #72dccc;outline-offset:5px;border-radius:8px}
+body[data-theme="light"]{color-scheme:light}
+body[data-theme="light"] .topbar{background:var(--navy);border-bottom-color:transparent}
+body[data-theme="light"] .intro h1{color:var(--navy)}
+body[data-theme="light"] .eyebrow{color:#718696}
+body[data-theme="light"] .step-chip{background:#fff;border-color:var(--line);color:#557083}
+body[data-theme="light"] .progress{background:#dce6eb}
+body[data-theme="light"] .card{background:#fff;border-color:var(--line);box-shadow:var(--shadow)}
+body[data-theme="light"] .card-top{border-bottom-color:#edf1f4}
+body[data-theme="light"] .stage{color:#6b8495}
+body[data-theme="light"] .speaker{background:#e6f6f2;color:#14766c}
+body[data-theme="light"] .script-body{background:#fff}
+body[data-theme="light"] .prompt{color:#18344a}
+body[data-theme="light"] .client-line{background:#f5f8fa;border-left-color:#9eafba;color:#62798a}
+body[data-theme="light"] .client-line b{color:#8295a2}
+body[data-theme="light"] .actions{background:#f8fafb;border-top-color:#edf1f4}
+body[data-theme="light"] .action-label{color:#78909f}
+body[data-theme="light"] .choice{background:#fff;border-color:#cbd9e1;color:#24465d}
+body[data-theme="light"] .choice:hover{background:#eef9f7;border-color:var(--teal)}
+body[data-theme="light"] .choice.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+body[data-theme="light"] .choice.primary:hover{background:#204761}
+body[data-theme="light"] .choice.positive{border-color:#a9dcd2;background:#eff9f6;color:#176c61}
+body[data-theme="light"] .choice.warning{border-color:#e3d3b2;background:#fffaf0;color:#72541e}
+body[data-theme="light"] .back{background:#fff;border-color:#cbd9e1;color:#37566b}
+body[data-theme="light"] .hint{color:#8294a0}
+body[data-theme="light"] .done h2{color:var(--navy)}
+body[data-theme="light"] .done p{color:#728696}
+body[data-theme="light"] .done-icon{background:var(--teal-soft);color:#138477}
+body[data-theme="light"] .state-checker{background:#1b3b54;border-color:#58758a}
+body[data-theme="light"] .reset{background:#1b3b54;border-color:#58758a}
+body[data-theme="light"] .switch-track{background:#dce4ef;border-color:#b8c5d5;box-shadow:inset 0 3px 8px rgba(30,50,75,.16),0 2px 8px rgba(20,40,65,.1)}
+body[data-theme="light"] .switch-knob{transform:translateX(34px);background:linear-gradient(145deg,#fff,#dce7f5);border-color:#b8c7dc;box-shadow:0 4px 12px rgba(36,62,100,.2),0 0 17px rgba(255,177,72,.55),inset 0 1px 1px #fff}
+body[data-theme="light"] .switch-glyph{color:#e18a24;text-shadow:0 0 8px rgba(255,190,88,.7);transform:rotate(35deg)}
+body[data-theme="light"] .switch-caption{color:#b9c9da}
+@media(max-width:700px){.top-actions{gap:8px}.theme-switch{gap:6px}.switch-track{width:68px;height:38px}.switch-knob{width:30px;height:30px}.switch-glyph{font-size:18px}body[data-theme="light"] .switch-knob{transform:translateX(30px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Full interface redesign: carry the animated switch's glass, glow and neon language throughout */
+:root{
+  --neon-violet:#8d8cff;
+  --neon-blue:#79a6ff;
+  --neon-cyan:#6fe8f0;
+  --glass:#171720;
+  --glass-2:#20202c;
+  --edge:rgba(177,181,255,.22);
+}
+body[data-theme="dark"]{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(92,83,170,.17),transparent 42%),
+    radial-gradient(ellipse at 100% 70%,rgba(69,107,180,.09),transparent 35%),
+    #08080d;
+  color:#f3f3fb;
+}
+body[data-theme="dark"] .topbar{
+  background:rgba(9,9,15,.88);
+  border-bottom:1px solid rgba(170,174,255,.13);
+  box-shadow:0 12px 38px rgba(0,0,0,.42);
+  backdrop-filter:blur(18px);
+}
+body[data-theme="dark"] .mark{
+  background:linear-gradient(145deg,#aaa8ff,#5b65c9 58%,#303c72);
+  color:#fff;
+  box-shadow:0 0 25px rgba(132,130,255,.35),inset 0 1px 1px rgba(255,255,255,.45);
+}
+body[data-theme="dark"] .brand-sub{color:#a7a7c4}
+body[data-theme="dark"] main{width:min(980px,calc(100% - 32px))}
+body[data-theme="dark"] .intro h1{color:#f7f6ff;text-shadow:0 0 24px rgba(145,142,255,.12)}
+body[data-theme="dark"] .eyebrow{color:#9898b8}
+body[data-theme="dark"] .step-chip{
+  background:linear-gradient(145deg,rgba(36,36,51,.9),rgba(18,18,27,.95));
+  border-color:var(--edge);color:#d2d2eb;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.06),0 5px 18px rgba(0,0,0,.2)
+}
+body[data-theme="dark"] .progress{background:#242432;height:6px}
+body[data-theme="dark"] .progress-fill{
+  background:linear-gradient(90deg,#7778ff,#8e9dff,#75e7ee);
+  box-shadow:0 0 13px rgba(129,137,255,.75)
+}
+body[data-theme="dark"] .card{
+  position:relative;
+  background:linear-gradient(145deg,rgba(34,34,47,.96),rgba(15,15,23,.98));
+  border:1px solid rgba(174,177,255,.23);
+  border-radius:25px;
+  box-shadow:0 26px 75px rgba(0,0,0,.52),0 0 35px rgba(105,103,220,.09),inset 0 1px 1px rgba(255,255,255,.1);
+}
+body[data-theme="dark"] .card::before{
+  content:"";position:absolute;inset:0 18% auto;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(208,207,255,.55),transparent);
+  pointer-events:none
+}
+body[data-theme="dark"] .card-top{
+  padding:20px 27px 16px;
+  background:rgba(255,255,255,.018);
+  border-bottom:1px solid rgba(178,181,255,.12)
+}
+body[data-theme="dark"] .stage{color:#aaaac8}
+body[data-theme="dark"] .speaker{
+  background:linear-gradient(135deg,rgba(117,232,226,.16),rgba(116,121,255,.14));
+  border:1px solid rgba(122,224,235,.25);color:#9bf2ef;
+  border-radius:7px
+}
+body[data-theme="dark"] .script-body{
+  min-height:290px;padding:clamp(30px,6vw,58px);
+  background:radial-gradient(ellipse at 50% 0%,rgba(120,117,255,.075),transparent 60%),transparent
+}
+body[data-theme="dark"] .prompt{
+  color:#f2f1ff;font-weight:580;line-height:1.58;
+  text-shadow:0 2px 18px rgba(185,181,255,.06)
+}
+body[data-theme="dark"] .client-line{
+  background:linear-gradient(110deg,rgba(125,127,255,.11),rgba(88,213,220,.055));
+  border-left:3px solid #8e91ff;color:#d4d5ec;
+  border-radius:0 13px 13px 0
+}
+body[data-theme="dark"] .client-line b{color:#a4a6d0}
+body[data-theme="dark"] .actions{
+  padding:23px 27px 28px;
+  background:rgba(7,8,14,.58);
+  border-top:1px solid rgba(178,181,255,.13)
+}
+body[data-theme="dark"] .action-label{color:#a5a5c4}
+body[data-theme="dark"] .choices{gap:12px}
+body[data-theme="dark"] .choice{
+  min-height:49px;padding:12px 19px;
+  background:linear-gradient(145deg,#282835,#171720);
+  border:1px solid rgba(179,181,255,.2);
+  color:#e7e7f6;border-radius:13px;
+  box-shadow:0 7px 18px rgba(0,0,0,.22),inset 0 1px 1px rgba(255,255,255,.07);
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease
+}
+body[data-theme="dark"] .choice:hover{
+  transform:translateY(-2px);
+  background:linear-gradient(145deg,#343449,#1c1c2a);
+  border-color:rgba(148,151,255,.65);
+  box-shadow:0 9px 25px rgba(0,0,0,.3),0 0 18px rgba(124,128,255,.16),inset 0 1px 1px rgba(255,255,255,.1)
+}
+body[data-theme="dark"] .choice.primary{
+  background:linear-gradient(135deg,#aaa7ff,#777de7 58%,#5f6ecb);
+  border:1px solid rgba(224,222,255,.65);color:#101222;
+  box-shadow:0 8px 24px rgba(110,111,239,.28),inset 0 1px 1px rgba(255,255,255,.65)
+}
+body[data-theme="dark"] .choice.primary:hover{
+  background:linear-gradient(135deg,#c1bdff,#9299ff 58%,#7189ed);
+  box-shadow:0 10px 28px rgba(124,128,255,.4),0 0 20px rgba(137,143,255,.22)
+}
+body[data-theme="dark"] .choice.positive{
+  background:linear-gradient(135deg,rgba(50,142,137,.28),rgba(24,67,69,.55));
+  border-color:rgba(111,232,220,.38);color:#a6fff0
+}
+body[data-theme="dark"] .choice.warning{
+  background:linear-gradient(135deg,rgba(150,111,49,.24),rgba(64,47,26,.6));
+  border-color:rgba(235,194,113,.34);color:#ffe0a0
+}
+body[data-theme="dark"] .footer{margin-top:19px}
+body[data-theme="dark"] .back{
+  background:linear-gradient(145deg,#252532,#14141e);
+  border:1px solid rgba(177,181,255,.2);color:#d9d9ef;border-radius:12px;
+  box-shadow:0 6px 18px rgba(0,0,0,.25)
+}
+body[data-theme="dark"] .back:hover:not(:disabled){border-color:#8e91ff;box-shadow:0 0 16px rgba(142,145,255,.15)}
+body[data-theme="dark"] .hint{color:#8888a8}
+body[data-theme="dark"] .done{
+  background:linear-gradient(145deg,rgba(34,34,47,.96),rgba(15,15,23,.98));
+  border:1px solid rgba(174,177,255,.23);border-radius:25px;
+  box-shadow:0 26px 75px rgba(0,0,0,.52),0 0 35px rgba(105,103,220,.09)
+}
+body[data-theme="dark"] .done-icon{
+  background:linear-gradient(145deg,rgba(111,232,220,.2),rgba(115,120,255,.18));
+  color:#a7fff3;box-shadow:0 0 24px rgba(111,232,220,.2)
+}
+body[data-theme="dark"] .done h2{color:#f5f3ff}
+body[data-theme="dark"] .done p{color:#aaaac5}
+body[data-theme="dark"] .state-checker{
+  background:linear-gradient(145deg,#222231,#11111a);
+  border:1px solid rgba(177,181,255,.25);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.06),0 5px 18px rgba(0,0,0,.25)
+}
+body[data-theme="dark"] .state-checker label{color:#b8b8d6}
+body[data-theme="dark"] .state-checker input{
+  background:#e9e9f5;color:#171727;border-radius:8px
+}
+body[data-theme="dark"] .state-result.good{color:#8bf2dc}
+body[data-theme="dark"] .state-result.bad{color:#ffaaa9}
+body[data-theme="dark"] .reset{
+  background:linear-gradient(145deg,#29293b,#171722);
+  border:1px solid rgba(177,181,255,.3);border-radius:12px;
+  box-shadow:0 6px 18px rgba(0,0,0,.25),inset 0 1px 1px rgba(255,255,255,.07)
+}
+body[data-theme="dark"] .reset:hover{background:linear-gradient(145deg,#38384f,#202031);border-color:#9295ff}
+body[data-theme="dark"] .theme-switch{gap:10px}
+body[data-theme="dark"] .switch-track{
+  width:82px;height:46px;border-radius:30px;
+  background:linear-gradient(145deg,#07070b,#11111a);
+  border:1px solid rgba(171,174,255,.3);
+  box-shadow:inset 0 5px 13px rgba(0,0,0,.9),0 0 18px rgba(131,130,255,.1)
+}
+body[data-theme="dark"] .switch-knob{
+  top:4px;left:4px;width:36px;height:36px;border-radius:13px;
+  background:linear-gradient(145deg,#55556a,#292938);
+  border:1px solid rgba(219,218,255,.5);
+  box-shadow:0 5px 14px rgba(0,0,0,.55),0 0 20px rgba(140,140,255,.62),inset 0 1px 1px rgba(255,255,255,.35)
+}
+body[data-theme="dark"] .switch-glyph{color:#fff;text-shadow:0 0 10px #d0d0ff}
+body[data-theme="dark"] .switch-caption{color:#c0bfdc}
+body[data-theme="light"] .card::before{display:none}
+@media(max-width:700px){
+  body[data-theme="dark"] .card{border-radius:20px}
+  body[data-theme="dark"] .card-top{padding:17px 19px 14px}
+  body[data-theme="dark"] .script-body{min-height:250px;padding:28px 21px}
+  body[data-theme="dark"] .actions{padding:18px}
+  body[data-theme="dark"] .choice{border-radius:12px}
+  body[data-theme="dark"] .switch-track{width:72px;height:41px}
+  body[data-theme="dark"] .switch-knob{width:31px;height:31px}
+  body[data-theme="dark"] .switch-glyph{font-size:18px}
+}
+
 </style>
 </head>
-<body>
+<body data-theme="dark">
 <header class="topbar">
   <div class="brand"><div class="mark">RR</div><div><div class="brand-name">Rapid Relief</div><div class="brand-sub">Guided Interactive Script</div></div></div>
   <div class="top-actions">
+    <button class="theme-switch" id="themeSwitch" type="button" role="switch" aria-checked="true" aria-label="Toggle dark mode" title="Switch appearance">
+      <span class="switch-track"><span class="switch-knob"><span class="switch-glyph" id="switchGlyph">☾</span></span></span>
+      <span class="switch-caption" id="switchCaption">DARK</span>
+    </button>
     <div class="state-checker">
       <label for="stateSelect">SLC STATE CHECK</label>
       <input id="stateSelect" type="text" inputmode="text" maxlength="2"
@@ -62,14 +326,15 @@ main{width:min(900px,calc(100% - 32px));margin:38px auto 56px}.intro{display:fle
     phone:{stage:'Opening & Verification',title:'Opening & Verification',text:'In case we get disconnected I have this number ( phone ) on file.',next:'phoneConfirm'},
     phoneConfirm:{stage:'Opening & Verification',title:'Opening & Verification',text:'Do you want us to call you on this number or is there any other number you want us to add on your file?',next:'age'},
     age:{stage:'Opening & Verification',title:'Opening & Verification',text:'Great! And I have your age as ( age), is that correct?',next:'status'},
-    status:{stage:'Opening & Verification',title:'Opening & Verification',text:'Are you currently working, or are you receiving Social Security benefits such as SSDI or SSI?',actions:[['Receiving SSDI only — Begin TTW screening','ttwSSDIVerify','primary'],['Working','workType'],['Receiving SSI or another benefit / Not working — Proceed to Screening','pendingClaim']]},
+    status:{stage:'Opening & Verification',title:'Opening & Verification',text:'Are you currently working, or are you receiving Social Security benefits such as SSDI or SSI?',actions:[['Receiving SSDI only — Begin TTW screening','ttwSSDIVerify','primary'],['Already on SSI — Proceed to Debt','debtIntro','positive'],['Working','workType'],['Not working','pendingClaim']]},
     workType:{stage:'Opening & Verification',title:'Opening & Verification',text:'IF WORKING: Are you currently working full time or part-time?',actions:[['Full time working — Proceed to Debt Script','debtIntro','primary'],['Part-time working','partTimeRestricted']]},
     partTimeRestricted:{stage:'Disability Screening',title:'Disability Screening',text:'Are you restricted in any way from working due to a disability?',actions:[['YES — Part-time with disability','partTimeIncome','primary'],['NO — Part-time without disability; Proceed to Debt Script','debtIntro']]},
     partTimeIncome:{stage:'Disability Screening',title:'Disability Screening',text:'Do you make less than $1700 monthly?',actions:[['Making $1,700 and less — Proceed to Screening Question #2','pendingClaim','primary'],['Making more than $1,700 — Proceed to Debt Script','debtIntro']]},
     pendingClaim:{stage:'Disability Screening',title:'Disability Screening',text:'Have you ever applied for or have any pending disability claim?',actions:[['YES','pendingYes','primary'],['NO — Proceed to Screening','doctorScreen']]},
     pendingYes:{stage:'Disability Screening',title:'Disability Screening',text:'That is good to know. While waiting for that to be approved, let’s see if there are relief programs that can help lower your monthly expenses for now. Then proceed to DEBT SCRIPT.',next:'debtIntro'},
     doctorScreen:{stage:'Disability Screening',title:'Disability Screening',text:'Have you seen a doctor in the past 12 months for any of these conditions?',actions:[['YES — Proceed to Screening','lastFewQuestions','primary'],['NO — Proceed to Debt Script','debtIntro']]},
-    lastFewQuestions:{stage:'Disability Screening',title:'Disability Screening',text:'Ok, we are down to the last few questions:',next:'workHistory'},
+    lastFewQuestions:{stage:'Disability Screening',title:'Disability Screening',text:'Ok, we are down to the last few questions:',next:'incarcerationScreen'},
+    incarcerationScreen:{stage:'Disability Screening',title:'Disability Screening',text:'I’m sorry to ask this, but it’s a government requirement.\n\nHave you been incarcerated for more than six months in the past five years?',actions:[['YES — Incarcerated for more than six months; Continue to Debt Script','debtIntro','warning'],['NO — Not incarcerated for more than six months; Continue with Disability Screening','workHistory','primary']]},
     workHistory:{stage:'Disability Screening',title:'Disability Screening',text:'Have you worked full time for at least 5 out of the last 10 years?',actions:[['YES — Proceed to Screening','lastYear','primary'],['NO — GO to DEBT SCRIPT','debtIntro']]},
     lastYear:{stage:'Disability Screening',title:'Disability Screening',text:'What year were you last employed?',next:'workKind'},
     workKind:{stage:'Disability Screening',title:'Disability Screening',text:'What kind of work did you do then?',next:'disabilityTransfer'},
@@ -80,14 +345,15 @@ main{width:min(900px,calc(100% - 32px));margin:38px auto 56px}.intro{display:fle
     debtOptionsOnly:{stage:'Debt / Tax Script',title:'Debt / Tax Script',text:'Continue with the applicable Debt / Tax screening option:',actions:[['Qualified Debt Amount','qualifiedDebt','primary'],['Tax Debt','taxDebt']]},
     slcPreTransfer:{stage:'SLC Screening',title:'Student Loan Consolidation',text:'Based on what you shared, you meet the initial screening criteria for the Student Loan Consolidation program. I can connect you with a specialist who can review your options and confirm your eligibility. Would it be okay to place you on a brief hold while I transfer you?',actions:[['YES — Transfer to SLC specialist','slcHandoff','primary'],['NO — Continue to regular Debt Screening','debtAmount','warning']]},
     slcHandoff:{stage:'SLC Screening · Hand Off',title:'Student Loan Consolidation',text:'Hi! I have ( first name ) on the line. The client has at least $10,000 in federal student loan debt and is not currently enrolled in school. Kindly take it from here for the SLC program.',finish:'SLC hand off'},
-    debtAmount:{stage:'Debt / Tax Script',title:'Debt / Tax Script',text:'Do you have at least $10,000 in federal student loan debt?\n\nHow much debt from tax, credit cards, and personal loans are you struggling to pay?',actions:[['Qualified Debt Amount','qualifiedDebt','primary'],['Tax Debt','taxDebt'],['SLC — Federal student loans of at least $10,000','slcEnrollment']]},
+    debtAmount:{stage:'Debt / Tax Script',title:'Debt / Tax Script',text:'How much debt from tax, credit cards, and personal loans are you struggling to pay?',actions:[['Qualified Debt Amount','qualifiedDebt','primary'],['Tax Debt','studentLoanCheck'],['No Debt','studentLoanCheck']]},
     qualifiedDebt:{stage:'Debt / Tax Script',title:'Debt / Tax Script',text:'Ok. The good news is based on your zip code and the information we have on file, you may qualify for debt relief program that can lower your monthly payment or eliminate these debts depending on your eligibility.',next:'debtPreTransfer'},
-    taxDebt:{stage:'Debt / Tax Script',title:'Debt / Tax Script',text:'Ok. The good news is based on your zip code and the information you ave on file, you may be eligible for possible tax deductions, credits, refunds or exemptions that you may have missed.',next:'debtPreTransfer'},
+    studentLoanCheck:{stage:'SLC Screening',title:'Student Loan Consolidation',text:'Do you have at least $10,000 in federal student loans?',actions:[['YES — At least $10,000 in federal student loans','slcEnrollment','primary'],['NO — Less than $10,000 in federal student loans','noStudentLoanProgram','warning']]},
+    noStudentLoanProgram:{stage:'Program Availability',title:'Program Availability',speaker:'STATUS',text:'Based on the information you provided, it looks like there are no available programs that may be of help to you as of the moment. We will let you know when there are new programs that fit your situation.',finish:'No available programs at this time'},
     debtPreTransfer:{stage:'Debt / Tax Script',title:'Debt / Tax Script',text:'I can connect you with a senior agent who can explain the program and check your eligibility. Would it be okay to place you on a brief hold while I transfer your call?',actions:[['Client agrees — Continue to hand off','debtHandoff','primary']]},
     debtHandoff:{stage:'Debt / Tax Script · Hand Off',title:'Debt / Tax Script',text:'Hi ! I have ( first name ) on the line and he/she is interested in the program. Kindly take if from here.',finish:'Debt / Tax hand off'},
-    ttwSSDIVerify:{stage:'Ticket to Work · Qualifications',title:'Ticket to Work',text:'To continue with the Ticket to Work screening, I just need to confirm: Are you currently receiving SSDI benefits only?',actions:[['YES — Receiving SSDI only','ttwEducation','primary'],['NO — SSI or another benefit / Not receiving SSDI only','debtIntro','warning']]},
-    ttwEducation:{stage:'Ticket to Work · Qualifications',title:'Ticket to Work',text:'Do you have a high school diploma, GED, or a higher?',actions:[['YES — High school diploma / GED or higher','ttw','primary'],['NO — Below high school diploma / no GED','debtIntro','warning']]},
-    ttw:{stage:'Ticket to Work',title:'Ticket to Work',text:'That is good to know. Is the income you are receiving from SSDI enough for your monthly needs?',actions:[['IF INCOME IS ENOUGH','incomeEnough','primary'],['IF INCOME NOT ENOUGH','incomeNotEnough']] },
+    ttwSSDIVerify:{stage:'Ticket to Work · Qualifications',title:'Ticket to Work',text:'Let me just confirm. Your benefits are from SSDI only? Correct?',actions:[['YES — Receiving SSDI only','ttwEducation','primary'],['NO — SSI or another benefit / Not receiving SSDI only','debtIntro','warning']]},
+    ttwEducation:{stage:'Ticket to Work · Qualifications',title:'Ticket to Work',text:'Okay, and were you able to get high school diploma or GED? Must be Yes',actions:[['YES — High school diploma / GED or higher','ttw','primary'],['NO — Below high school diploma / no GED','debtIntro','warning']]},
+    ttw:{stage:'Ticket to Work',title:'Ticket to Work',text:'That is good to know. The income you are getting from SSDI would you say, its enough to cover all your monthly needs?',actions:[['IF INCOME IS ENOUGH','incomeEnough','primary'],['IF INCOME NOT ENOUGH','incomeNotEnough']] },
     incomeEnough:{stage:'Ticket to Work',title:'Ticket to Work',text:'That’s good to know! Let me just ask few more questions to understand your situation better.',next:'ttwDebtCheckEnough'},
     ttwDebtCheckEnough:{stage:'Ticket to Work · Debt Check',title:'Ticket to Work',text:'Do you currently have any unpaid taxes or unsecured debts that you are struggling to pay?',actions:[['IF YES — Proceed to Debt or Tax','debtIntro','primary'],['IF NO DEBT— Continue Ticket to Work','ttwNoDebtEnough']]},
     ttwNoDebtEnough:{stage:'Ticket to Work',title:'Ticket to Work',text:'That’s great to know. The good news is that there is a program available for you that can allow you to return to work without risking your monthly SSDI benefits. Would you be interested to learn more about this program? This is just going to be a quick free consultation, and you are not obligated to sign up for anything. I can quickly connect you to the specialist who can walk you through the program. Is it ok if I put you on hold as I transfer you over?',actions:[['Interested — Transfer to specialist','ttwInterested','primary'],['Not interested — End Ticket to Work flow','ttwDeclined']]},
@@ -126,6 +392,20 @@ main{width:min(900px,calc(100% - 32px));margin:38px auto 56px}.intro{display:fle
     if(slcRedStates.includes(code)){result.textContent=code+' — SLC RED STATE';result.classList.add('bad');}
     else{result.textContent=code+' — SLC AVAILABLE';result.classList.add('good');}
   });
+
+  const themeSwitch=$('themeSwitch');
+  const switchGlyph=$('switchGlyph');
+  const switchCaption=$('switchCaption');
+  themeSwitch.addEventListener('click',()=>{
+    const isDark=document.body.dataset.theme!=='light';
+    const nextTheme=isDark?'light':'dark';
+    document.body.dataset.theme=nextTheme;
+    themeSwitch.setAttribute('aria-checked',String(nextTheme==='dark'));
+    switchGlyph.textContent=nextTheme==='dark'?'☾':'☼';
+    switchCaption.textContent=nextTheme==='dark'?'DARK':'LIGHT';
+    themeSwitch.title=nextTheme==='dark'?'Switch to light mode':'Switch to dark mode';
+  });
+
   $('backButton').addEventListener('click',back);$('resetCall').addEventListener('click',reset);$('doneReset').addEventListener('click',reset);render('name');
 })();
 </script>
